@@ -1,0 +1,64 @@
+{
+  "name": "ocr-screenshot",
+  "productName": "OCR Screenshot",
+  "version": "1.0.0",
+  "description": "Take a screenshot, and get its text with one click.",
+  "homepage": "https://github.com/aliomidi3002/OCR_Screenshot",
+  "author": "aliomidi3002 <aliomidi3002@users.noreply.github.com>",
+  "license": "MIT",
+  "private": true,
+  "main": "src/main.js",
+  "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "electron test/run.js",
+    "build": "electron-builder --publish never"
+  },
+  "build": {
+    "appId": "local.ocr-screenshot",
+    "asar": false,
+    "electronLanguages": [
+      "en-US"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src",
+      "assets",
+      "!node_modules/@tesseract.js-data/eng/4.0.0/**",
+      "!node_modules/tesseract.js/dist/**",
+      "!node_modules/tesseract.js-core/*.wasm.js"
+    ],
+    "icon": "assets/icon.png",
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "artifactName": "OCR-Screenshot-Windows.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility",
+      "executableName": "ocr-screenshot"
+    },
+    "appImage": {
+      "artifactName": "OCR-Screenshot-Linux.${ext}"
+    },
+    "deb": {
+      "artifactName": "OCR-Screenshot-Linux.${ext}"
+    }
+  }
+}

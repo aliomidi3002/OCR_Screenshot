@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'">
+<title>OCR Screenshot</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { overflow: hidden; user-select: none; background: transparent; font: 14px/1.4 "Segoe UI", system-ui, "Ubuntu", "Noto Sans", sans-serif; }
+  main { width: max-content; min-width: 200px; max-width: 420px; padding: 14px 18px; border: 1px solid #3d444d; border-radius: 12px; background: #151b23; color: #f0f6fc; }
+  h1 { font-size: 15px; font-weight: 600; }
+  p { margin-top: 4px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; white-space: pre-line; overflow-wrap: anywhere; }
+  button { margin-top: 12px; padding: 6px 14px; border: 1px solid #3d444d; border-radius: 6px; background: #212830; color: inherit; font: inherit; font-weight: 500; }
+  button:hover { background: #2a313c; }
+  [hidden] { display: none; }
+</style>
+<main role="status">
+  <h1></h1>
+  <p></p>
+  <button hidden></button>
+</main>
+<script src="message-page.js"></script>
+</html>
